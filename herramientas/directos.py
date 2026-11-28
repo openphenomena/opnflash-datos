@@ -37,6 +37,10 @@ def vivo_en(p):
     videoViewCountRenderer) o si la página marca isLiveNow; una página de canal sin vídeo no cuenta."""
     if '"twoColumnWatchNextResults"' not in p and '"videoDetails"' not in p:
         return None
+    # Una emisión PROGRAMADA («Live in 2 days», contador «en espera») también trae isLive en el contador:
+    # no es un directo. Visto el 28/11/2026 con Neura Media y Atypical Te Ve, que salían en el sitio sin emitir.
+    if '"isUpcoming":true' in p or 'LIVE_STREAM_OFFLINE' in p or '"scheduledStartTime"' in p:
+        return None
     vivo = ('"isLiveNow":true' in p
             or re.search(r'"videoViewCountRenderer":\{"viewCount":\{[^{}]*?(?:\{[^{}]*\}[^{}]*?)*?\},"isLive":true', p)
             or ('"isLive":true' in p and '"videoDetails"' in p))
