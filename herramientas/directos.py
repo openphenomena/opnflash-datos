@@ -26,10 +26,26 @@ def mirar(cid):
     except Exception as e:
         print('AVISO directo', cid, type(e).__name__)
         return 'error', False
-    m = re.search(r'"videoDetails":\{"videoId":"([\w-]{11})"', p) or re.search(r'<link rel="canonical" href="https://www\.youtube\.com/watch\?v=([\w-]{11})"', p)
-    vivo = '"isLive":true' in p or '"isLiveNow":true' in p
-    v = m.group(1) if m and vivo else None
-    return v, (insertable(v) if v else False)
+    return (lambda v: (v, insertable(v) if v else False))(vivo_en(p))
+
+def vivo_en(p):
+    """Identificador del directo que muestra la página /live, o None.
+    YouTube no siempre manda la misma página: a veces trae «videoDetails» y a veces solo la parte de
+    la derecha de la página del vídeo (twoColumnWatchNextResults), sin «videoDetails». Antes solo se leía
+    la primera forma y se perdían directos que sí estaban emitiendo (TN, C5N, Globovisión, Telemundo...;
+    visto el 28/11/2026). Se da por directo si el contador dice «viéndolo ahora» (isLive dentro de
+    videoViewCountRenderer) o si la página marca isLiveNow; una página de canal sin vídeo no cuenta."""
+    if '"twoColumnWatchNextResults"' not in p and '"videoDetails"' not in p:
+        return None
+    vivo = ('"isLiveNow":true' in p
+            or re.search(r'"videoViewCountRenderer":\{"viewCount":\{[^{}]*?(?:\{[^{}]*\}[^{}]*?)*?\},"isLive":true', p)
+            or ('"isLive":true' in p and '"videoDetails"' in p))
+    if not vivo:
+        return None
+    m = (re.search(r'"videoDetails":\{"videoId":"([\w-]{11})"', p)
+         or re.search(r'"updatedMetadataEndpoint":\{[^}]*?"videoId":"([\w-]{11})"', p)
+         or re.search(r'<link rel="canonical" href="https://www\.youtube\.com/watch\?v=([\w-]{11})"', p))
+    return m.group(1) if m else None
 
 def insertable(v):
     """YouTube responde 401 en oEmbed cuando el dueño no deja insertar el vídeo en otras webs.
