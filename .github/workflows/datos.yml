@@ -61,6 +61,10 @@ jobs:
         id: capas
         continue-on-error: true
         run: set -o pipefail; python3 herramientas/capas.py . 2>&1 | tee capas.log
+      - name: Zonas de conflicto (zonas.json)
+        id: zonas
+        continue-on-error: true
+        run: set -o pipefail; python3 herramientas/zonas.py . 2>&1 | tee zonas.log
       - name: Señales de vídeo en directo (directos.json)
         id: directos
         shell: bash
@@ -73,15 +77,15 @@ jobs:
         run: |
           {
             echo "## Datos de opnflash.com"
-            echo "- portada.json: ${{ steps.datos.outcome }} · titulares.json: ${{ steps.medios.outcome }} · directos.json: ${{ steps.directos.outcome }} · capas.json: ${{ steps.capas.outcome }} · traducción: ${{ steps.traducir.outcome }}"
+            echo "- portada.json: ${{ steps.datos.outcome }} · titulares.json: ${{ steps.medios.outcome }} · directos.json: ${{ steps.directos.outcome }} · capas.json: ${{ steps.capas.outcome }} · zonas.json: ${{ steps.zonas.outcome }} · traducción: ${{ steps.traducir.outcome }}"
             grep -h "traducidos ahora" traducir.log 2>/dev/null | sed 's/^/- /'
             grep -h "repetidos quitados\|temas en aumento" algoritmos.log 2>/dev/null | sed 's/^/- /'
-            n=$(grep -h "^AVISO" datos.log medios.log directos.log capas.log traducir.log 2>/dev/null | wc -l)
+            n=$(grep -h "^AVISO" datos.log medios.log directos.log capas.log zonas.log traducir.log 2>/dev/null | wc -l)
             echo "- Fuentes con aviso: $n"
-            grep -h "^AVISO" datos.log directos.log capas.log 2>/dev/null | head -30 | sed 's/^/    /'
+            grep -h "^AVISO" datos.log directos.log capas.log zonas.log 2>/dev/null | head -30 | sed 's/^/    /'
             grep -h "sin directo\|no insertable" directos.log 2>/dev/null | head -12 | sed 's/^/    /'
           } >> "$GITHUB_STEP_SUMMARY"
-          rm -f datos.log medios.log directos.log capas.log traducir.log algoritmos.log
+          rm -f datos.log medios.log directos.log capas.log zonas.log traducir.log algoritmos.log
       # Si mientras tanto otra ejecución (programada o lanzada a mano) ya subió datos, no se hace rebase
       # (los JSON chocan siempre): se parte de lo último de main, se ponen encima los datos recién
       # generados y se suman las traducciones de los dos lados. Hasta 5 intentos.
