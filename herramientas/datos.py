@@ -21,7 +21,9 @@ def get(url, tries=2, wait=5, raw=False):
                 return b if raw else json.loads(b)
         except Exception as e:
             err = e
-            time.sleep(wait)
+            # regla 16: si el servidor dice que no (401, 403, 404, 410), no se insiste; solo se reintenta lo pasajero (503, red)
+            if isinstance(e, urllib.error.HTTPError) and e.code in (401, 403, 404, 410): break
+            if i + 1 < tries: time.sleep(wait)
     print('AVISO', url, err); return None
 
 def ahora(): return dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')

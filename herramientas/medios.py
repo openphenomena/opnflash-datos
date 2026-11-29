@@ -36,9 +36,31 @@ def fecha(s):
             t = re.sub(r'^[^\d]*', '', s)
             for a, b in (('ene', 'Jan'), ('abr', 'Apr'), ('ago', 'Aug'), ('dic', 'Dec')): t = re.sub(r'\b%s\w*' % a, b, t, flags=re.I)
             try: d = parsedate_to_datetime(t)
-            except Exception: return None
+            except Exception:
+                # «26-11-25  09:00» (año-mes-día con el año en dos cifras, OIEA; hora de Viena)
+                m = re.match(r'^(\d{2})-(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2})', s)
+                if not m: return None
+                try: d = dt.datetime(2000 + int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4)), int(m.group(5)), tzinfo=dt.timezone(dt.timedelta(hours=1)))
+                except ValueError: return None
     if d.tzinfo is None: d = d.replace(tzinfo=dt.timezone.utc)
     return d.astimezone(dt.timezone.utc)
+
+XML_ENT = {'amp', 'lt', 'gt', 'quot', 'apos'}
+def xml(b, cs=None):
+    """Lee un feed tolerando fallos comunes (30/11): espacios antes de <?xml, feeds en Latin-1 sin declararlo,
+    entidades HTML (&eacute;) que el XML no conoce y caracteres de control."""
+    b = b.lstrip()
+    try: return ET.fromstring(b)
+    except ET.ParseError: pass
+    t = None
+    for c in ([cs] if cs else []) + ['utf-8', 'cp1252']:
+        try: t = b.decode(c); break
+        except (UnicodeDecodeError, LookupError): continue
+    if t is None: t = b.decode('utf-8', 'replace')
+    t = re.sub(r'^<\?xml[^>]*\?>', '', t)
+    t = re.sub(r'&([A-Za-z][A-Za-z0-9]*);', lambda m: m.group(0) if m.group(1) in XML_ENT else ('&#%d;' % ord(html.unescape(m.group(0))) if len(html.unescape(m.group(0))) == 1 else ''), t)
+    t = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]', '', t)
+    return ET.fromstring(t.encode('utf-8'))
 
 def local(tag): return tag.rsplit('}', 1)[-1].lower()
 
@@ -48,8 +70,9 @@ def leer(f):
     if time.time() - T0 > TOPE: return i, [], 'sin tiempo'
     try:
         with urllib.request.urlopen(urllib.request.Request(feed['url'], headers=UA), timeout=12) as r:
-            b = r.read(1_500_000)
-        raiz = ET.fromstring(b)
+            b = r.read(4_000_000)
+            cs = r.headers.get_content_charset()
+        raiz = xml(b, cs)
     except Exception as e:
         return i, [], type(e).__name__
     google = 'news.google.com' in feed['url']
@@ -87,11 +110,11 @@ def main():
         if f.get('sala'): mm['k'] = f['sala']                      # tema en la Sala Situacional
         if f.get('conflicto'): mm['cf'] = 1                         # fuente exclusiva de conflictos armados: etiqueta «Conflicto»
         if f.get('max'): mm['_max'] = max(mm.get('_max', 0), f['max'])   # titulares por captura (por defecto, POR_MEDIO)
-    res, err = {}, {}
+    res, err, malos = {}, {}, []
     with ThreadPoolExecutor(96) as ex:
         for fu in as_completed([ex.submit(leer, x) for x in enumerate(feeds)]):
             i, items, e = fu.result()
-            if e: err[e] = err.get(e, 0) + 1
+            if e: err[e] = err.get(e, 0) + 1; malos.append((feeds[i]['medio'], e))
             res[i] = items
     for m in medios:
         h = lugar.sede(m)
@@ -127,6 +150,7 @@ def main():
     print('ubicados por titular', sum(1 for a in tit if a.get('g', [0, 0, 0, ''])[3] == 't'), 'por resumen', sum(1 for a in tit if a.get('g', [0, 0, 0, ''])[3] == 'r'), 'por sede del medio', sum(1 for a in tit if a.get('g', [0, 0, 0, ''])[3] == 'm'), 'sin lugar', sum(1 for a in tit if 'g' not in a))
     print('feeds', len(feeds), 'medios', len(medios), 'con titulares', sum(1 for m in medios if m['ok']), 'titulares', len(tit), 'seg', round(time.time() - T0))
     print('errores', sorted(err.items(), key=lambda a: -a[1])[:12])
+    print('feeds con error', '; '.join('%s (%s)' % x for x in sorted(malos)))
 
 if __name__ == '__main__':
     main()

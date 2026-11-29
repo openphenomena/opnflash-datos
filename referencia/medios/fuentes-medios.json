@@ -8944,7 +8944,7 @@
    "medio": "CivilNet",
    "feed": "CivilNet",
    "url": "https://news.google.com/rss/search?q=site%3Acivilnet.am+when%3A7d&hl=en&gl=US&ceid=US%3Aen",
-   "idioma": "hy",
+   "idioma": "en",
    "region": [
     "Europa"
    ],
@@ -9869,7 +9869,7 @@
    "medio": "GoGo Mongolia",
    "feed": "GoGo Mongolia",
    "url": "https://news.google.com/rss/search?q=site%3Agogo.mn+when%3A7d&hl=en&gl=US&ceid=US%3Aen",
-   "idioma": "mn",
+   "idioma": "en",
    "region": [
     "Asia"
    ],
@@ -10697,7 +10697,7 @@
    "medio": "L'Express Mauritius",
    "feed": "L'Express Mauritius",
    "url": "https://news.google.com/rss/search?q=site%3Alexpress.mu+when%3A7d&hl=en&gl=US&ceid=US%3Aen",
-   "idioma": "fr",
+   "idioma": "en",
    "region": [
     "África"
    ],
@@ -11477,7 +11477,7 @@
    "medio": "Montsame",
    "feed": "Montsame",
    "url": "https://news.google.com/rss/search?q=site%3Amontsame.mn+when%3A7d&hl=en&gl=US&ceid=US%3Aen",
-   "idioma": "mn",
+   "idioma": "en",
    "region": [
     "Asia"
    ],
@@ -13866,7 +13866,7 @@
    "medio": "Tempo Indonesia",
    "feed": "Tempo Indonesia",
    "url": "https://news.google.com/rss/search?q=site%3Atempo.co+when%3A7d&hl=en-US&gl=US&ceid=US%3Aen",
-   "idioma": "id",
+   "idioma": "en",
    "region": [
     "Asia"
    ],
