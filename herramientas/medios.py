@@ -5,7 +5,7 @@ Lee la lista aprobada por el usuario el 21/11/2026 (referencia/medios/fuentes-me
 public/datos/titulares.json. De cada noticia solo se guarda: titular, medio, hora y enlace (y el punto en el país del medio, ver lugar.py).
 Nunca texto, fotos, vídeos ni logos. Uso:  python3 medios.py [carpeta public] [segundos máximos]
 """
-import json, os, sys, re, time, html, datetime as dt, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+import json, os, sys, re, time, html, datetime as dt, urllib.request, urllib.parse, xml.etree.ElementTree as ET, threading, urllib.error
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from email.utils import parsedate_to_datetime
 import lugar
@@ -19,6 +19,7 @@ UA = {'User-Agent': 'Mozilla/5.0 (compatible; opnflash.com; titulares enlazados;
 POR_MEDIO, HORAS, HORAS_SALA = 3, 72, 168
 REG = {'General': 'general', 'Europa': 'europa', 'África': 'africa', 'América': 'america', 'Asia': 'asia', 'Oriente Medio': 'oriente'}
 T0 = time.time()
+GOOGLE = threading.Semaphore(8)   # Google Noticias corta con 429 si le llegan muchas peticiones a la vez (30/11)
 
 def limpio(s):
     s = html.unescape(html.unescape(s or ''))
@@ -68,14 +69,28 @@ def leer(f):
     """Devuelve (índice, [(titular, enlace, fecha, resumen para ubicar)], error)."""
     i, feed = f
     if time.time() - T0 > TOPE: return i, [], 'sin tiempo'
+    google = 'news.google.com' in feed['url']
     try:
-        with urllib.request.urlopen(urllib.request.Request(feed['url'], headers=UA), timeout=12) as r:
-            b = r.read(4_000_000)
-            cs = r.headers.get_content_charset()
+        b = cs = None
+        for intento in range(2):
+            try:
+                if google: GOOGLE.acquire()
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(feed['url'], headers=UA), timeout=12) as r:
+                        b = r.read(4_000_000)
+                        cs = r.headers.get_content_charset()
+                finally:
+                    if google: GOOGLE.release()
+                break
+            except urllib.error.HTTPError as e:
+                # 429 (demasiadas peticiones) o 503: un solo reintento, tras una pausa; lo demás no se reintenta (regla 16)
+                if e.code in (429, 503) and intento == 0 and time.time() - T0 < TOPE - 20: time.sleep(4); continue
+                raise
         raiz = xml(b, cs)
+    except urllib.error.HTTPError as e:
+        return i, [], 'HTTP %d' % e.code
     except Exception as e:
         return i, [], type(e).__name__
-    google = 'news.google.com' in feed['url']
     out = []
     for it in raiz.iter():
         if local(it.tag) not in ('item', 'entry'): continue
