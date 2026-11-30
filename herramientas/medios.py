@@ -16,6 +16,7 @@ TOPE = float(sys.argv[2]) if len(sys.argv) > 2 else 150
 LISTA = os.path.join(AQUI, '..', 'referencia', 'medios', 'fuentes-medios.json')
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; opnflash.com; titulares enlazados; +https://www.opnflash.com/acerca.html)',
       'Accept': 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*'}
+UA2 = {'User-Agent': UA['User-Agent'], 'Accept': '*/*'}
 POR_MEDIO, HORAS, HORAS_SALA = 3, 72, 168
 REG = {'General': 'general', 'Europa': 'europa', 'África': 'africa', 'América': 'america', 'Asia': 'asia', 'Oriente Medio': 'oriente'}
 T0 = time.time()
@@ -71,12 +72,12 @@ def leer(f):
     if time.time() - T0 > TOPE: return i, [], 'sin tiempo'
     google = 'news.google.com' in feed['url']
     try:
-        b = cs = None
+        b = cs = None; otra = False
         for intento in range(2):
             try:
                 if google: GOOGLE.acquire()
                 try:
-                    with urllib.request.urlopen(urllib.request.Request(feed['url'], headers=UA), timeout=12) as r:
+                    with urllib.request.urlopen(urllib.request.Request(feed['url'], headers=UA if intento == 0 or not otra else UA2), timeout=12) as r:
                         b = r.read(4_000_000)
                         cs = r.headers.get_content_charset()
                 finally:
@@ -85,6 +86,8 @@ def leer(f):
             except urllib.error.HTTPError as e:
                 # 429 (demasiadas peticiones) o 503: un solo reintento, tras una pausa; lo demás no se reintenta (regla 16)
                 if e.code in (429, 503) and intento == 0 and time.time() - T0 < TOPE - 20: time.sleep(4); continue
+                # 415: algunos servidores rechazan la cabecera Accept de feeds; se prueba una vez con Accept */*
+                if e.code == 415 and intento == 0: otra = True; continue
                 raise
         raiz = xml(b, cs)
     except urllib.error.HTTPError as e:
