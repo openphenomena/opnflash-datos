@@ -1,5 +1,5 @@
 {
- "nota": "Canales de YouTube del módulo «En directo». m: e = transmisiones especiales (pódcast y programas), l = Legacy Media (medios tradicionales). p: pestaña. i: idioma. Aprobados por el usuario el 21 y 22/11/2026. RTVE (España) sustituido el 22/11/2026 por canales españoles con directo insertable (pedido del usuario: «No sirve el legacy media España»).",
+ "nota": "Canales de YouTube del módulo «En directo». m: e = transmisiones especiales (pódcast y programas), l = Legacy Media (medios tradicionales). p: pestaña. i: idioma. Aprobados por el usuario el 21 y 22/11/2026. RTVE (España) sustituido el 22/11/2026 por canales españoles con directo insertable (pedido del usuario: «No sirve el legacy media España»). Ampliados el 01/12/2026 (pedido del usuario: «agrega todos los medios posibles de EE. UU., Europa y Asia»): 41 cadenas de noticias en inglés o español (regla 23); sin RT, Sputnik, CGTN, Press TV ni HispanTV (sancionadas o retiradas por propaganda).",
  "canales": [
   {
    "m": "e",
@@ -556,6 +556,118 @@
   },
   {
    "m": "l",
+   "p": "EE. UU.",
+   "i": "en",
+   "n": "ABC News",
+   "id": "UCBi2mrWuNuyYy4gbM6fU18Q"
+  },
+  {
+   "m": "l",
+   "p": "EE. UU.",
+   "i": "en",
+   "n": "CBS News",
+   "id": "UC8p1vwvWtl6T73JiExfWs1g"
+  },
+  {
+   "m": "l",
+   "p": "EE. UU.",
+   "i": "en",
+   "n": "NBC News",
+   "id": "UCeY0bbntWzzVIaj2z3QigXg"
+  },
+  {
+   "m": "l",
+   "p": "EE. UU.",
+   "i": "en",
+   "n": "LiveNOW from FOX",
+   "id": "UCJg9wBPyKMNA5sRDnvzmkdg"
+  },
+  {
+   "m": "l",
+   "p": "EE. UU.",
+   "i": "en",
+   "n": "FOX Weather",
+   "id": "UC1FbPiXx59_ltnFVx7IxWow"
+  },
+  {
+   "m": "l",
+   "p": "EE. UU.",
+   "i": "en",
+   "n": "Bloomberg Television",
+   "id": "UCIALMKvObZNtJ6AmdCLP7Lg"
+  },
+  {
+   "m": "l",
+   "p": "EE. UU.",
+   "i": "en",
+   "n": "CNBC Television",
+   "id": "UCrp_UI8XtuYfpiqluWLD7Lw"
+  },
+  {
+   "m": "l",
+   "p": "EE. UU.",
+   "i": "en",
+   "n": "Yahoo Finance",
+   "id": "UCEAZeUIeJs0IjQiqTCdVSIg"
+  },
+  {
+   "m": "l",
+   "p": "EE. UU.",
+   "i": "en",
+   "n": "Scripps News",
+   "id": "UCTln5ss6h6L_xNfMeujfPbg"
+  },
+  {
+   "m": "l",
+   "p": "EE. UU.",
+   "i": "en",
+   "n": "NewsNation",
+   "id": "UCCjG8NtOig0USdrT5D1FpxQ"
+  },
+  {
+   "m": "l",
+   "p": "EE. UU.",
+   "i": "en",
+   "n": "PBS NewsHour",
+   "id": "UC6ZFN9Tx6xh-skXCuRHCDpQ"
+  },
+  {
+   "m": "l",
+   "p": "EE. UU.",
+   "i": "en",
+   "n": "Associated Press",
+   "id": "UC52X5wxOL_s5yw0dQk7NtgA"
+  },
+  {
+   "m": "l",
+   "p": "EE. UU.",
+   "i": "en",
+   "n": "Reuters",
+   "id": "UChqUTb7kYRX8-EiaN3XFrSQ"
+  },
+  {
+   "m": "l",
+   "p": "EE. UU.",
+   "i": "en",
+   "n": "C-SPAN",
+   "id": "UCb--64Gl51jIEVE-GLDAVTg"
+  },
+  {
+   "m": "l",
+   "p": "EE. UU.",
+   "i": "en",
+   "n": "Voice of America",
+   "id": "UCVSNOxehfALut52NbkfRBaA"
+  },
+  {
+   "m": "l",
+   "p": "EE. UU.",
+   "i": "es",
+   "n": "CNN en Español",
+   "id": "UC_lEiu6917IJz03TnntWUaQ"
+  },
+  {
+   "m": "l",
    "p": "México",
    "i": "es",
    "n": "Milenio",
@@ -665,6 +777,181 @@
    "i": "es",
    "n": "Canal Sur",
    "id": "UChtLgH7ZJLqLGWJpBnzy9Lg"
+  },
+  {
+   "m": "l",
+   "p": "Reino Unido",
+   "i": "en",
+   "n": "Sky News",
+   "id": "UCoMdktPbSTixAyNGwb-UYkQ"
+  },
+  {
+   "m": "l",
+   "p": "Reino Unido",
+   "i": "en",
+   "n": "GB News",
+   "id": "UC0vn8ISa4LKMunLbzaXLnOQ"
+  },
+  {
+   "m": "l",
+   "p": "Reino Unido",
+   "i": "en",
+   "n": "BBC News",
+   "id": "UC16niRr50-MSBwiO3YDb3RA"
+  },
+  {
+   "m": "l",
+   "p": "Reino Unido",
+   "i": "en",
+   "n": "Guardian News",
+   "id": "UCIRYBXDze5krPDzAEOxFGVA"
+  },
+  {
+   "m": "l",
+   "p": "Francia",
+   "i": "en",
+   "n": "FRANCE 24 English",
+   "id": "UCQfwfsi5VrQ8yKZ-UWmAEFg"
+  },
+  {
+   "m": "l",
+   "p": "Francia",
+   "i": "es",
+   "n": "FRANCE 24 Español",
+   "id": "UCUdOoVWuWmgo1wByzcsyKDQ"
+  },
+  {
+   "m": "l",
+   "p": "Alemania",
+   "i": "en",
+   "n": "DW News",
+   "id": "UCknLrEdhRCp1aegoMqRaCZg"
+  },
+  {
+   "m": "l",
+   "p": "Alemania",
+   "i": "es",
+   "n": "DW Español",
+   "id": "UCT4Jg8h03dD0iN3Pb5L0PMA"
+  },
+  {
+   "m": "l",
+   "p": "Europa",
+   "i": "en",
+   "n": "euronews",
+   "id": "UCSrZ3UV4jOidv8ppoVuvW9Q"
+  },
+  {
+   "m": "l",
+   "p": "Europa",
+   "i": "es",
+   "n": "euronews en español",
+   "id": "UCyoGb3SMlTlB8CLGVH4c8Rw"
+  },
+  {
+   "m": "l",
+   "p": "Polonia",
+   "i": "en",
+   "n": "TVP World",
+   "id": "UCBjUPsHj7bXt24SUWNoZ0zA"
+  },
+  {
+   "m": "l",
+   "p": "Turquía",
+   "i": "en",
+   "n": "TRT World",
+   "id": "UC7fWeaHhqgM4Ry-RMpM2YYw"
+  },
+  {
+   "m": "l",
+   "p": "Israel",
+   "i": "en",
+   "n": "i24NEWS English",
+   "id": "UCvHDpsWKADrDia0c99X37vg"
+  },
+  {
+   "m": "l",
+   "p": "Catar",
+   "i": "en",
+   "n": "Al Jazeera English",
+   "id": "UCNye-wNBqNL5ZzHSJj3l8Bg"
+  },
+  {
+   "m": "l",
+   "p": "India",
+   "i": "en",
+   "n": "WION",
+   "id": "UC_gUM8rL-Lrg6O3adPW9K1g"
+  },
+  {
+   "m": "l",
+   "p": "India",
+   "i": "en",
+   "n": "NDTV",
+   "id": "UCZFMm1mMw0F81Z37aaEzTUA"
+  },
+  {
+   "m": "l",
+   "p": "India",
+   "i": "en",
+   "n": "India Today",
+   "id": "UCYPvAwZP8pZhSMW8qs7cVCw"
+  },
+  {
+   "m": "l",
+   "p": "India",
+   "i": "en",
+   "n": "Times Now",
+   "id": "UC6RJ7-PaXg6TIH2BzZfTV7w"
+  },
+  {
+   "m": "l",
+   "p": "India",
+   "i": "en",
+   "n": "Firstpost",
+   "id": "UCz8QaiQxApLq8sLNcszYyJw"
+  },
+  {
+   "m": "l",
+   "p": "Pakistán",
+   "i": "en",
+   "n": "DawnNews English",
+   "id": "UC_xWTNsx7zA2uI0ydQikViA"
+  },
+  {
+   "m": "l",
+   "p": "Singapur",
+   "i": "en",
+   "n": "CNA",
+   "id": "UC83jt4dlz1Gjl58fzQrrKZg"
+  },
+  {
+   "m": "l",
+   "p": "Filipinas",
+   "i": "en",
+   "n": "ANC 24/7",
+   "id": "UCvi6hEzLM-Z_unKPSuuzKvg"
+  },
+  {
+   "m": "l",
+   "p": "Taiwán",
+   "i": "en",
+   "n": "TaiwanPlus News",
+   "id": "UCCJBSLNtozkO-NqjpPZujiQ"
+  },
+  {
+   "m": "l",
+   "p": "Japón",
+   "i": "en",
+   "n": "NHK WORLD-JAPAN",
+   "id": "UCSPEjw8F2nQDtmUKPFNF7_A"
+  },
+  {
+   "m": "l",
+   "p": "Corea del Sur",
+   "i": "en",
+   "n": "KBS WORLD News",
+   "id": "UCO-BnpYUlovos0AWqcRJRvA"
   }
  ]
 }
