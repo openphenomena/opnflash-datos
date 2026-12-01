@@ -177,13 +177,6 @@ def sanciones():
         if p and len(S_) >= 5: out.append([p[0], p[1], p[2], len(S_)])
     return {'fuente': 'OFAC · lista SDN (Tesoro de EE. UU.)', 'licencia': 'Dominio público', 'enlace': 'https://sanctionssearch.ofac.treas.gov/', 'datos': sorted(out, key=lambda a: -a[3])}
 
-def ciber():
-    """CISA (EE. UU., dominio público): las 25 vulnerabilidades añadidas más recientemente al catálogo de las que se explotan de verdad (KEV). No tiene lugar: va en un panel."""
-    d = json.loads(pedir('https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json', 90))
-    V = sorted(d.get('vulnerabilities', []), key=lambda v: v.get('dateAdded', ''), reverse=True)[:25]
-    return {'fuente': 'CISA · catálogo KEV', 'licencia': 'Dominio público', 'enlace': 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog', 'total': d.get('count'),
-            'datos': [[v['cveID'], (v.get('vendorProject') or '')[:40], (v.get('product') or '')[:60], (v.get('vulnerabilityName') or '')[:140], v.get('dateAdded'), v.get('knownRansomwareCampaignUse') == 'Known'] for v in V]}
-
 FIJAS = ('bases', 'puertos', 'centros_ia', 'desplazados', 'economia', 'sanciones')   # cambian poco: si la fuente falla, se conserva lo último
 
 def main():
@@ -191,7 +184,7 @@ def main():
     try: ant = json.load(open(ruta, encoding='utf-8'))
     except Exception: ant = {}
     sal = {'generado': ISO(AHORA)}
-    for nombre, fn in (('incendios', incendios), ('meteo', meteo), ('radiacion', radiacion), ('bases', bases), ('puertos', puertos), ('centros_ia', centros_ia), ('desplazados', desplazados), ('economia', economia), ('sanciones', sanciones), ('ciber', ciber)):
+    for nombre, fn in (('incendios', incendios), ('meteo', meteo), ('radiacion', radiacion), ('bases', bases), ('puertos', puertos), ('centros_ia', centros_ia), ('desplazados', desplazados), ('economia', economia), ('sanciones', sanciones)):  # 01/12: fuera CISA KEV (Ciberamenazas), decisión del usuario
         try:
             c = fn()
             if not c['datos']: raise RuntimeError('sin datos')
