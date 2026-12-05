@@ -1,7 +1,7 @@
 {
  "nota": "Lista de feeds de titulares de medios aprobada por el usuario el 21/11/2026 21:05 (OPN · Estrategia). Uso: solo titular, medio, hora y enlace. Datos recopilados del catálogo público de worldmonitor.app; solo la lista, sin código. El 22/11/2026 el usuario aprobó 37 feeds más de medios de Venezuela (independientes, regionales y oficiales), comprobados uno a uno. El 22/11/2026 (01:19) el usuario pidió más fuentes de conflictos, geopolítica y energía nuclear para la Sala Situacional: 39 feeds más, oficiales y especializados. «sala»: tema de la Sala (c conflictos, g geopolítica, n nuclear); «max»: titulares por captura. «principal»: el medio sale también en modo Simple (el usuario lo pidió para los de Venezuela el 22/11/2026). El 22/11/2026 (12:07) el usuario aprobó 71 fuentes más de América del Sur (18 por búsqueda de Google Noticias limitada a la web del medio, porque no tienen feed propio), con dos principales por país para el modo Simple, y quitó Vatican News English y Catholic Radio Network por ser medios religiosos (compromiso de derechos humanos del sitio). El 22/11/2026 (15:55) el usuario aprobó 17 feeds de fuentes exclusivas de conflictos armados (campo «conflicto»): solo sus titulares llevan la etiqueta «Conflicto» y entran en ese tema de la Sala Situacional. El 22/11/2026 (8:09 p. m.) el usuario aprobó 37 medios venezolanos más (prensa regional, economía, investigación, radio y televisión, medios cercanos al Gobierno, organizaciones con informes y deportes); 27 se leen por búsqueda de Google Noticias limitada a su web porque su feed no responde o no se actualiza. El 22/11/2026 (8:35 p. m.) se retiraron por inactivos Prodavinci, Supuesto Negado y Diario La Región (sin publicaciones nuevas desde hace más de un mes). El 24/11/2026 el usuario pidió quitar de «General» los feeds de criptomonedas, materias primas y pódcast (85) y retirar ya los 12 medios venezolanos que no habían dado ningún titular desde el 22/11.",
- "total_feeds": 1449,
- "total_medios": 1421,
+ "total_feeds": 1440,
+ "total_medios": 1413,
  "feeds": [
   {
    "medio": "BBC",
@@ -114,14 +114,15 @@
   {
    "medio": "The Independent",
    "feed": "The Independent",
-   "url": "https://www.independent.co.uk/news/world/rss",
+   "url": "https://news.google.com/rss/search?q=site%3Aindependent.co.uk%20world%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "General"
    ],
    "tema": [
     "politics"
-   ]
+   ],
+   "url_anterior": "https://www.independent.co.uk/news/world/rss"
   },
   {
    "medio": "Reuters US",
@@ -258,14 +259,15 @@
   {
    "medio": "CBC News",
    "feed": "CBC News",
-   "url": "https://www.cbc.ca/webfeed/rss/rss-world",
+   "url": "https://news.google.com/rss/search?q=site%3Acbc.ca%20world%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "América"
    ],
    "tema": [
     "us"
-   ]
+   ],
+   "url_anterior": "https://www.cbc.ca/webfeed/rss/rss-world"
   },
   {
    "medio": "Globe and Mail",
@@ -294,38 +296,41 @@
   {
    "medio": "Toronto Star",
    "feed": "Toronto Star",
-   "url": "https://www.thestar.com/search/?f=rss&t=article&c=news/canada",
+   "url": "https://news.google.com/rss/search?q=site%3Athestar.com%20canada%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "América"
    ],
    "tema": [
     "us"
-   ]
+   ],
+   "url_anterior": "https://www.thestar.com/search/?f=rss&t=article&c=news/canada"
   },
   {
    "medio": "National Post",
    "feed": "National Post",
-   "url": "https://nationalpost.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Anationalpost.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "América"
    ],
    "tema": [
     "us"
-   ]
+   ],
+   "url_anterior": "https://nationalpost.com/feed/"
   },
   {
    "medio": "Financial Post",
    "feed": "Financial Post",
-   "url": "https://financialpost.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Afinancialpost.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "América"
    ],
    "tema": [
     "us"
-   ]
+   ],
+   "url_anterior": "https://financialpost.com/feed/"
   },
   {
    "medio": "iPolitics",
@@ -402,38 +407,41 @@
   {
    "medio": "TVA Nouvelles",
    "feed": "TVA Nouvelles",
-   "url": "https://www.tvanouvelles.ca/rss.xml",
+   "url": "https://news.google.com/rss/search?q=site%3Atvanouvelles.ca%20when%3A2d&hl=fr&gl=FR&ceid=FR:fr",
    "idioma": "fr",
    "region": [
     "América"
    ],
    "tema": [
     "us"
-   ]
+   ],
+   "url_anterior": "https://www.tvanouvelles.ca/rss.xml"
   },
   {
    "medio": "Vancouver Sun",
    "feed": "Vancouver Sun",
-   "url": "https://vancouversun.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Avancouversun.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "América"
    ],
    "tema": [
     "us"
-   ]
+   ],
+   "url_anterior": "https://vancouversun.com/feed/"
   },
   {
    "medio": "Calgary Herald",
    "feed": "Calgary Herald",
-   "url": "https://calgaryherald.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Acalgaryherald.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "América"
    ],
    "tema": [
     "us"
-   ]
+   ],
+   "url_anterior": "https://calgaryherald.com/feed/"
   },
   {
    "medio": "Winnipeg Free Press",
@@ -450,26 +458,28 @@
   {
    "medio": "Ottawa Citizen",
    "feed": "Ottawa Citizen",
-   "url": "https://ottawacitizen.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Aottawacitizen.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "América"
    ],
    "tema": [
     "us"
-   ]
+   ],
+   "url_anterior": "https://ottawacitizen.com/feed/"
   },
   {
    "medio": "Edmonton Journal",
    "feed": "Edmonton Journal",
-   "url": "https://edmontonjournal.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Aedmontonjournal.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "América"
    ],
    "tema": [
     "us"
-   ]
+   ],
+   "url_anterior": "https://edmontonjournal.com/feed/"
   },
   {
    "medio": "Maclean's",
@@ -1770,14 +1780,15 @@
   {
    "medio": "+972 Magazine",
    "feed": "+972 Magazine",
-   "url": "https://www.972mag.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3A972mag.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "Oriente Medio"
    ],
    "tema": [
     "middleeast"
-   ]
+   ],
+   "url_anterior": "https://www.972mag.com/feed/"
   },
   {
    "medio": "WAFA English",
@@ -1974,31 +1985,20 @@
   {
    "medio": "VentureBeat AI",
    "feed": "VentureBeat AI",
-   "url": "https://venturebeat.com/category/ai/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Aventurebeat.com%20AI%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "General"
    ],
    "tema": [
     "ai"
-   ]
+   ],
+   "url_anterior": "https://venturebeat.com/category/ai/feed/"
   },
   {
    "medio": "The Verge AI",
    "feed": "The Verge AI",
    "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
-   "idioma": "en",
-   "region": [
-    "General"
-   ],
-   "tema": [
-    "ai"
-   ]
-  },
-  {
-   "medio": "ArXiv AI",
-   "feed": "ArXiv AI",
-   "url": "https://export.arxiv.org/rss/cs.AI",
    "idioma": "en",
    "region": [
     "General"
@@ -2024,31 +2024,6 @@
    "medio": "MarketWatch",
    "feed": "MarketWatch",
    "url": "https://news.google.com/rss/search?q=site%3Amarketwatch.com%20markets%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
-   "idioma": "en",
-   "region": [
-    "General"
-   ],
-   "tema": [
-    "finance",
-    "markets"
-   ]
-  },
-  {
-   "medio": "Yahoo Finance",
-   "feed": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/news/rssindex",
-   "idioma": "en",
-   "region": [
-    "General"
-   ],
-   "tema": [
-    "finance"
-   ]
-  },
-  {
-   "medio": "Yahoo Finance",
-   "feed": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/rss/topstories",
    "idioma": "en",
    "region": [
     "General"
@@ -2111,7 +2086,7 @@
   {
    "medio": "GlobeNewswire",
    "feed": "GlobeNewswire",
-   "url": "https://www.globenewswire.com/RssFeed/subjectcode/22/feedTitle/GlobeNewswire",
+   "url": "https://news.google.com/rss/search?q=site%3Aglobenewswire.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "General"
@@ -2119,7 +2094,8 @@
    "tema": [
     "finance",
     "markets"
-   ]
+   ],
+   "url_anterior": "https://www.globenewswire.com/RssFeed/subjectcode/22/feedTitle/GlobeNewswire"
   },
   {
    "medio": "Business Wire",
@@ -2349,14 +2325,15 @@
   {
    "medio": "News24",
    "feed": "News24",
-   "url": "https://feeds.news24.com/articles/news24/TopStories/rss",
+   "url": "https://news.google.com/rss/search?q=site%3Anews24.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "África"
    ],
    "tema": [
     "africa"
-   ]
+   ],
+   "url_anterior": "https://feeds.news24.com/articles/news24/TopStories/rss"
   },
   {
    "medio": "Africanews",
@@ -2457,14 +2434,15 @@
   {
    "medio": "The Reporter Ethiopia",
    "feed": "The Reporter Ethiopia",
-   "url": "https://www.thereporterethiopia.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Athereporterethiopia.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "África"
    ],
    "tema": [
     "africa"
-   ]
+   ],
+   "url_anterior": "https://www.thereporterethiopia.com/feed/"
   },
   {
    "medio": "Ethiopia Insight",
@@ -2745,14 +2723,15 @@
   {
    "medio": "Primicias",
    "feed": "Primicias",
-   "url": "https://www.primicias.ec/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Aprimicias.ec%20when%3A2d&hl=es-419&gl=US&ceid=US:es-419",
    "idioma": "es",
    "region": [
     "América"
    ],
    "tema": [
     "latam"
-   ]
+   ],
+   "url_anterior": "https://www.primicias.ec/feed/"
   },
   {
    "medio": "Infobae Americas",
@@ -2841,7 +2820,7 @@
   {
    "medio": "Efecto Cocuyo",
    "feed": "Efecto Cocuyo",
-   "url": "https://efectococuyo.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Aefectococuyo.com%20when%3A2d&hl=es-419&gl=US&ceid=US:es-419",
    "idioma": "es",
    "region": [
     "América"
@@ -2849,7 +2828,8 @@
    "tema": [
     "latam"
    ],
-   "principal": true
+   "principal": true,
+   "url_anterior": "https://efectococuyo.com/feed/"
   },
   {
    "medio": "Havana Times",
@@ -3719,14 +3699,15 @@
   {
    "medio": "VentureBeat",
    "feed": "VentureBeat",
-   "url": "https://venturebeat.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Aventurebeat.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "General"
    ],
    "tema": [
     "startups"
-   ]
+   ],
+   "url_anterior": "https://venturebeat.com/feed/"
   },
   {
    "medio": "Crunchbase News",
@@ -3803,26 +3784,28 @@
   {
    "medio": "EU Startups",
    "feed": "EU Startups",
-   "url": "https://www.eu-startups.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Aeu-startups.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "General"
    ],
    "tema": [
     "regionalStartups"
-   ]
+   ],
+   "url_anterior": "https://www.eu-startups.com/feed/"
   },
   {
    "medio": "Tech.eu",
    "feed": "Tech.eu",
-   "url": "https://tech.eu/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Atech.eu%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "General"
    ],
    "tema": [
     "regionalStartups"
-   ]
+   ],
+   "url_anterior": "https://tech.eu/feed/"
   },
   {
    "medio": "Sifted (Europe)",
@@ -4620,18 +4603,6 @@
    ]
   },
   {
-   "medio": "Yahoo Finance Commodities",
-   "feed": "Yahoo Finance Commodities",
-   "url": "https://finance.yahoo.com/rss/topstories",
-   "idioma": "en",
-   "region": [
-    "General"
-   ],
-   "tema": [
-    "markets"
-   ]
-  },
-  {
    "medio": "CNBC Markets",
    "feed": "CNBC Markets",
    "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
@@ -4682,14 +4653,15 @@
   {
    "medio": "Positive.News",
    "feed": "Positive.News",
-   "url": "https://www.positive.news/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Apositive.news%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "General"
    ],
    "tema": [
     "positive"
-   ]
+   ],
+   "url_anterior": "https://www.positive.news/feed/"
   },
   {
    "medio": "Reasons to be Cheerful",
@@ -5663,14 +5635,15 @@
   {
    "medio": "Indian Express",
    "feed": "Indian Express",
-   "url": "https://indianexpress.com/section/india/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Aindianexpress.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "Asia"
    ],
    "tema": [
     "asia"
-   ]
+   ],
+   "url_anterior": "https://indianexpress.com/section/india/feed/"
   },
   {
    "medio": "India News Network",
@@ -7161,18 +7134,6 @@
    ]
   },
   {
-   "medio": "EIA Press Room",
-   "feed": "EIA Press Room",
-   "url": "https://www.eia.gov/rss/press_room.xml",
-   "idioma": "en",
-   "region": [
-    "General"
-   ],
-   "tema": [
-    "energy"
-   ]
-  },
-  {
    "medio": "OPEC & Crude",
    "feed": "OPEC & Crude",
    "url": "https://news.google.com/rss/search?q=(OPEC+OR+\"oil+price\"+OR+\"crude+oil\"+OR+WTI+OR+Brent+OR+\"oil+production\"+OR+\"oil+inventory\")+when:1d&hl=en-US&gl=US&ceid=US:en",
@@ -8127,14 +8088,15 @@
   {
    "medio": "Agence de Presse Senegalaise (APS)",
    "feed": "Agence de Presse Senegalaise (APS)",
-   "url": "https://aps.sn/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Aaps.sn%20when%3A2d&hl=fr&gl=FR&ceid=FR:fr",
    "idioma": "fr",
    "region": [
     "África"
    ],
    "tema": [
     "africa"
-   ]
+   ],
+   "url_anterior": "https://aps.sn/feed/"
   },
   {
    "medio": "Agência de Notícias da Guiné (ANG)",
@@ -9291,14 +9253,15 @@
   {
    "medio": "Diario Co Latino",
    "feed": "Diario Co Latino",
-   "url": "https://www.diariocolatino.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Adiariocolatino.com%20when%3A2d&hl=es-419&gl=US&ceid=US:es-419",
    "idioma": "es",
    "region": [
     "América"
    ],
    "tema": [
     "latam"
-   ]
+   ],
+   "url_anterior": "https://www.diariocolatino.com/feed/"
   },
   {
    "medio": "Diario Libre",
@@ -9411,14 +9374,15 @@
   {
    "medio": "EconomyNext",
    "feed": "EconomyNext",
-   "url": "https://economynext.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Aeconomynext.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "Asia"
    ],
    "tema": [
     "asia"
-   ]
+   ],
+   "url_anterior": "https://economynext.com/feed/"
   },
   {
    "medio": "El Comercio",
@@ -9904,14 +9868,15 @@
   {
    "medio": "Grenada Broadcasting Network (GBN)",
    "feed": "Grenada Broadcasting Network (GBN)",
-   "url": "https://gbn.gd/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Agbn.gd%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "América"
    ],
    "tema": [
     "latam"
-   ]
+   ],
+   "url_anterior": "https://gbn.gd/feed/"
   },
   {
    "medio": "GroundUp",
@@ -10252,14 +10217,15 @@
   {
    "medio": "Iceland Review",
    "feed": "Iceland Review",
-   "url": "https://www.icelandreview.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Aicelandreview.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "Europa"
    ],
    "tema": [
     "europe"
-   ]
+   ],
+   "url_anterior": "https://www.icelandreview.com/feed/"
   },
   {
    "medio": "IciLome",
@@ -10415,18 +10381,6 @@
    ],
    "tema": [
     "latam"
-   ]
-  },
-  {
-   "medio": "Japan Wire by Kyodo News",
-   "feed": "Japan Wire by Kyodo News",
-   "url": "https://english.kyodonews.net/list/feed/rss4kyodonews-fzone",
-   "idioma": "en",
-   "region": [
-    "Asia"
-   ],
-   "tema": [
-    "asia"
    ]
   },
   {
@@ -10648,14 +10602,15 @@
   {
    "medio": "Kuensel",
    "feed": "Kuensel",
-   "url": "https://kuenselonline.com/feed/posts",
+   "url": "https://news.google.com/rss/search?q=site%3Akuenselonline.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "Asia"
    ],
    "tema": [
     "asia"
-   ]
+   ],
+   "url_anterior": "https://kuenselonline.com/feed/posts"
   },
   {
    "medio": "Kun.uz",
@@ -10816,14 +10771,15 @@
   {
    "medio": "La Prensa",
    "feed": "La Prensa",
-   "url": "https://www.prensa.com/arc/outboundfeeds/rss/?outputType=xml",
+   "url": "https://news.google.com/rss/search?q=site%3Aprensa.com%20when%3A2d&hl=es-419&gl=US&ceid=US:es-419",
    "idioma": "es",
    "region": [
     "América"
    ],
    "tema": [
     "latam"
-   ]
+   ],
+   "url_anterior": "https://www.prensa.com/arc/outboundfeeds/rss/?outputType=xml"
   },
   {
    "medio": "La Prensa Honduras",
@@ -11032,26 +10988,28 @@
   {
    "medio": "Le Sahel",
    "feed": "Le Sahel",
-   "url": "https://www.lesahel.org/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Alesahel.org%20when%3A2d&hl=fr&gl=FR&ceid=FR:fr",
    "idioma": "fr",
    "region": [
     "África"
    ],
    "tema": [
     "africa"
-   ]
+   ],
+   "url_anterior": "https://www.lesahel.org/feed/"
   },
   {
    "medio": "Le Soir",
    "feed": "Le Soir",
-   "url": "https://lesoir.be/rss.xml",
+   "url": "https://news.google.com/rss/search?q=site%3Alesoir.be%20when%3A2d&hl=fr&gl=FR&ceid=FR:fr",
    "idioma": "fr",
    "region": [
     "Europa"
    ],
    "tema": [
     "europe"
-   ]
+   ],
+   "url_anterior": "https://lesoir.be/rss.xml"
   },
   {
    "medio": "Le Soleil",
@@ -11176,14 +11134,15 @@
   {
    "medio": "Love FM",
    "feed": "Love FM",
-   "url": "https://lovefm.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Alovefm.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "América"
    ],
    "tema": [
     "latam"
-   ]
+   ],
+   "url_anterior": "https://lovefm.com/feed/"
   },
   {
    "medio": "Lusaka Times",
@@ -11248,14 +11207,15 @@
   {
    "medio": "Malagen",
    "feed": "Malagen",
-   "url": "https://malagen.org/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Amalagen.org%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "África"
    ],
    "tema": [
     "africa"
-   ]
+   ],
+   "url_anterior": "https://malagen.org/feed/"
   },
   {
    "medio": "Malawi Nyasa Times",
@@ -11800,14 +11760,15 @@
   {
    "medio": "Nicaragua Investiga",
    "feed": "Nicaragua Investiga",
-   "url": "https://nicaraguainvestiga.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Anicaraguainvestiga.com%20when%3A2d&hl=es-419&gl=US&ceid=US:es-419",
    "idioma": "es",
    "region": [
     "América"
    ],
    "tema": [
     "latam"
-   ]
+   ],
+   "url_anterior": "https://nicaraguainvestiga.com/feed/"
   },
   {
    "medio": "Notícias do Norte",
@@ -11968,14 +11929,15 @@
   {
    "medio": "Phnom Penh Post",
    "feed": "Phnom Penh Post",
-   "url": "https://phnompenhpost.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Aphnompenhpost.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "Asia"
    ],
    "tema": [
     "asia"
-   ]
+   ],
+   "url_anterior": "https://phnompenhpost.com/feed/"
   },
   {
    "medio": "Plaza Pública",
@@ -13336,14 +13298,15 @@
   {
    "medio": "Samoa Global News",
    "feed": "Samoa Global News",
-   "url": "https://samoaglobalnews.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Asamoaglobalnews.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "Asia"
    ],
    "tema": [
     "asia"
-   ]
+   ],
+   "url_anterior": "https://samoaglobalnews.com/feed/"
   },
   {
    "medio": "Samoa Observer",
@@ -13792,7 +13755,7 @@
   {
    "medio": "Tal Cual",
    "feed": "Tal Cual",
-   "url": "https://talcualdigital.com/feed/atom/",
+   "url": "https://news.google.com/rss/search?q=site%3Atalcualdigital.com%20when%3A2d&hl=es-419&gl=US&ceid=US:es-419",
    "idioma": "es",
    "region": [
     "América"
@@ -13800,7 +13763,8 @@
    "tema": [
     "latam"
    ],
-   "principal": true
+   "principal": true,
+   "url_anterior": "https://talcualdigital.com/feed/atom/"
   },
   {
    "medio": "Talamua Online News",
@@ -13950,18 +13914,6 @@
    "medio": "The Chanzo",
    "feed": "The Chanzo",
    "url": "https://thechanzo.com/feed/",
-   "idioma": "en",
-   "region": [
-    "África"
-   ],
-   "tema": [
-    "africa"
-   ]
-  },
-  {
-   "medio": "The Citizen Tanzania",
-   "feed": "The Citizen Tanzania",
-   "url": "https://www.thecitizen.co.tz/rss.xml",
    "idioma": "en",
    "region": [
     "África"
@@ -14124,18 +14076,6 @@
    ],
    "tema": [
     "asia"
-   ]
-  },
-  {
-   "medio": "The Monitor Uganda",
-   "feed": "The Monitor Uganda",
-   "url": "https://www.monitor.co.ug/rss.xml",
-   "idioma": "en",
-   "region": [
-    "África"
-   ],
-   "tema": [
-    "africa"
    ]
   },
   {
@@ -14381,14 +14321,15 @@
   {
    "medio": "The St. Kitts-Nevis Observer",
    "feed": "The St. Kitts-Nevis Observer",
-   "url": "https://www.thestkittsnevisobserver.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Athestkittsnevisobserver.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "América"
    ],
    "tema": [
     "latam"
-   ]
+   ],
+   "url_anterior": "https://www.thestkittsnevisobserver.com/feed/"
   },
   {
    "medio": "The Standard",
@@ -14765,14 +14706,15 @@
   {
    "medio": "Vietnam News",
    "feed": "Vietnam News",
-   "url": "https://vietnamnews.vn/rss/all-news.rss",
+   "url": "https://news.google.com/rss/search?q=site%3Avietnamnews.vn%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "Asia"
    ],
    "tema": [
     "asia"
-   ]
+   ],
+   "url_anterior": "https://vietnamnews.vn/rss/all-news.rss"
   },
   {
    "medio": "Vijesti",
@@ -14813,14 +14755,15 @@
   {
    "medio": "WINNFM 98.9",
    "feed": "WINNFM 98.9",
-   "url": "https://winnfm.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Awinnfm.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "América"
    ],
    "tema": [
     "latam"
-   ]
+   ],
+   "url_anterior": "https://winnfm.com/feed/"
   },
   {
    "medio": "Woxx",
@@ -15412,7 +15355,7 @@
   {
    "medio": "Punto de Corte",
    "feed": "Punto de Corte",
-   "url": "https://puntodecorte.net/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Apuntodecorte.net%20when%3A2d&hl=es-419&gl=US&ceid=US:es-419",
    "idioma": "es",
    "region": [
     "América"
@@ -15420,7 +15363,8 @@
    "tema": [
     "venezuela"
    ],
-   "principal": true
+   "principal": true,
+   "url_anterior": "https://puntodecorte.net/feed/"
   },
   {
    "medio": "El Cooperante",
@@ -15698,7 +15642,7 @@
   {
    "medio": "teleSUR",
    "feed": "teleSUR",
-   "url": "https://telesurtv.net/feed/rss/",
+   "url": "https://news.google.com/rss/search?q=site%3Atelesurtv.net%20when%3A2d&hl=es-419&gl=US&ceid=US:es-419",
    "idioma": "es",
    "region": [
     "América"
@@ -15706,12 +15650,13 @@
    "tema": [
     "venezuela"
    ],
-   "principal": true
+   "principal": true,
+   "url_anterior": "https://telesurtv.net/feed/rss/"
   },
   {
    "medio": "Últimas Noticias",
    "feed": "Últimas Noticias",
-   "url": "https://ultimasnoticias.com.ve/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Aultimasnoticias.com.ve%20when%3A2d&hl=es-419&gl=US&ceid=US:es-419",
    "idioma": "es",
    "region": [
     "América"
@@ -15719,7 +15664,8 @@
    "tema": [
     "venezuela"
    ],
-   "principal": true
+   "principal": true,
+   "url_anterior": "https://ultimasnoticias.com.ve/feed/"
   },
   {
    "medio": "Alba Ciudad 96.3 FM",
@@ -15750,7 +15696,7 @@
   {
    "medio": "Venezuelanalysis",
    "feed": "Venezuelanalysis",
-   "url": "https://venezuelanalysis.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Avenezuelanalysis.com%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "América"
@@ -15758,7 +15704,8 @@
    "tema": [
     "venezuela"
    ],
-   "principal": true
+   "principal": true,
+   "url_anterior": "https://venezuelanalysis.com/feed/"
   },
   {
    "medio": "Defensa.com",
@@ -16028,7 +15975,7 @@
   {
    "medio": "Just Security",
    "feed": "Just Security",
-   "url": "https://www.justsecurity.org/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Ajustsecurity.org%20when%3A2d&hl=en-US&gl=US&ceid=US:en",
    "idioma": "en",
    "region": [
     "General"
@@ -16037,7 +15984,8 @@
     "sala"
    ],
    "max": 8,
-   "sala": "g"
+   "sala": "g",
+   "url_anterior": "https://www.justsecurity.org/feed/"
   },
   {
    "medio": "El Orden Mundial",
@@ -16056,7 +16004,7 @@
   {
    "medio": "Real Instituto Elcano",
    "feed": "Real Instituto Elcano",
-   "url": "https://www.realinstitutoelcano.org/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Arealinstitutoelcano.org%20when%3A2d&hl=es-419&gl=US&ceid=US:es-419",
    "idioma": "es",
    "region": [
     "General"
@@ -16065,7 +16013,8 @@
     "sala"
    ],
    "max": 8,
-   "sala": "g"
+   "sala": "g",
+   "url_anterior": "https://www.realinstitutoelcano.org/feed/"
   },
   {
    "medio": "Atalayar",
@@ -16632,14 +16581,15 @@
   {
    "medio": "Razón Pública",
    "feed": "Razón Pública",
-   "url": "https://razonpublica.com/feed/",
+   "url": "https://news.google.com/rss/search?q=site%3Arazonpublica.com%20when%3A2d&hl=es-419&gl=US&ceid=US:es-419",
    "idioma": "es",
    "region": [
     "América"
    ],
    "tema": [
     "latam"
-   ]
+   ],
+   "url_anterior": "https://razonpublica.com/feed/"
   },
   {
    "medio": "Verdad Abierta",
