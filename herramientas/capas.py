@@ -93,6 +93,41 @@ def radiacion():
         except Exception: continue
     return {'fuente': 'Safecast', 'licencia': 'CC0 (dominio público)', 'enlace': 'https://safecast.org/', 'datos': out}
 
+TSU = [('https://www.tsunami.gov/events/xml/PAAQAtom.xml', 'NTWC'), ('https://www.tsunami.gov/events/xml/PHEBAtom.xml', 'PTWC')]
+
+def tsunamis():
+    """NOAA, avisos de tsunami de los dos centros (NTWC, Palmer, y PTWC, Honolulu); dominio público (aprobada por el usuario el 05/12/2026).
+    Cada feed trae solo el último boletín: se suman los de los últimos 30 días que ya estaban en capas.json."""
+    import xml.etree.ElementTree as ET
+    try: ant = json.load(open(os.path.join(PUB, 'datos', 'capas.json'), encoding='utf-8')).get('tsunamis', {}).get('datos', [])
+    except Exception: ant = []
+    vistos, out, fallos = set(), [], 0
+    for url, centro in TSU:
+        try: r = ET.fromstring(pedir(url, 30))
+        except Exception as e: fallos += 1; print('AVISO tsunamis', centro, type(e).__name__); continue
+        A = '{http://www.w3.org/2005/Atom}'; G = '{http://www.w3.org/2003/01/geo/wgs84_pos#}'
+        for en in r.iter(A + 'entry'):
+            try:
+                la, lo = float(en.findtext(G + 'lat')), float(en.findtext(G + 'long'))
+                t = dt.datetime.fromisoformat(en.findtext(A + 'updated').replace('Z', '+00:00'))
+                txt = ' '.join(''.join(en.find(A + 'summary').itertext()).split())
+                cat = (re.search(r'Category:\s*([A-Za-z ]+?)\s*Bulletin', txt) or re.search(r'Category:\s*(\w+)', txt)).group(1).strip()
+                mag = (re.search(r'Preliminary Magnitude:\s*([\d.]+)', txt) or [None, ''])[1]
+                lk = next((l.get('href') for l in en.findall(A + 'link') if l.get('rel') == 'alternate'), 'https://www.tsunami.gov/')
+                out.append([round(lo, 3), round(la, 3), cat, ' '.join(en.findtext(A + 'title').split()), ISO(t), mag, lk, centro])
+            except Exception as e: print('AVISO tsunamis, boletín sin leer', type(e).__name__)
+    if fallos == len(TSU): raise RuntimeError('tsunami.gov no responde')
+    for x in out + ant:
+        if x[6] in vistos: continue
+        if (AHORA - dt.datetime.fromisoformat(x[4].replace('Z', '+00:00'))).days > 30: continue
+        vistos.add(x[6])
+    sal, ya = [], set()
+    for x in sorted(out + ant, key=lambda x: x[4], reverse=True):
+        if x[6] in ya or x[6] not in vistos: continue
+        ya.add(x[6]); sal.append(x)
+    return {'fuente': 'NOAA · Centros de Alerta de Tsunamis (NTWC y PTWC)', 'licencia': 'Dominio público (Gobierno de EE. UU.); sin dar a entender respaldo de NOAA',
+            'enlace': 'https://www.tsunami.gov/', 'datos': sal}
+
 import lugar   # diccionario de lugares (Natural Earth) que ya usa la captura de titulares
 
 def pais_iso3(a3):
@@ -184,7 +219,7 @@ def main():
     try: ant = json.load(open(ruta, encoding='utf-8'))
     except Exception: ant = {}
     sal = {'generado': ISO(AHORA)}
-    for nombre, fn in (('incendios', incendios), ('meteo', meteo), ('radiacion', radiacion), ('bases', bases), ('puertos', puertos), ('centros_ia', centros_ia), ('desplazados', desplazados), ('economia', economia), ('sanciones', sanciones)):  # 01/12: fuera CISA KEV (Ciberamenazas), decisión del usuario
+    for nombre, fn in (('incendios', incendios), ('meteo', meteo), ('radiacion', radiacion), ('bases', bases), ('puertos', puertos), ('centros_ia', centros_ia), ('desplazados', desplazados), ('economia', economia), ('sanciones', sanciones), ('tsunamis', tsunamis)):  # 01/12: fuera CISA KEV (Ciberamenazas), decisión del usuario
         try:
             c = fn()
             if not c['datos']: raise RuntimeError('sin datos')

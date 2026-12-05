@@ -107,6 +107,7 @@ def leer(f):
         if not t or not u or not u.startswith('http'): continue
         if google: t = re.sub(r'\s+[-–|]\s+[^-–|]{2,60}$', '', t)
         if len(t) < 12: continue
+        if feed.get('filtro') and not re.search(feed['filtro'], t + ' ' + ' '.join(res)): continue   # organismos con un feed general: solo lo del tema (05/12/2026)
         out.append((t[:240], u, f_, ' . '.join(x for x in res if x)))
         if len(out) >= 12: break
     return i, out, None
