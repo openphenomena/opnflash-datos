@@ -18,6 +18,10 @@ UA = {'User-Agent': 'Mozilla/5.0 (compatible; opnflash.com; titulares enlazados;
       'Accept': 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*'}
 UA2 = {'User-Agent': UA['User-Agent'], 'Accept': '*/*'}
 POR_MEDIO, HORAS, HORAS_SALA = 3, 72, 168
+# Titulares que no se publican, de ningún medio (usuario, 06/12/2026 4:14 p. m.: «bloquea este tipo de titulares de cualquier fuente»):
+# horóscopos, astrología, tarot y similares, en los idiomas más frecuentes de la lista
+BLOQUEO = re.compile(r'(?i)(\bhor[oó]scop|\bhoroskop|\boroscop|\bhoroszk[oó]p|\bastrolog|\bzod[ií]a[ck]|\bzodiaque|\btarot\b|carta astral|signos? del zod|'
+                     r'mercurio retr[oó]grado|mercury retrograde|\bnumerolog|гороскоп|астролог|星座運勢|星座运势|今日の運勢|운세|ราศี|burç yorum|\bburçlar)')
 REG = {'General': 'general', 'Europa': 'europa', 'África': 'africa', 'América': 'america', 'Asia': 'asia', 'Oriente Medio': 'oriente'}
 T0 = time.time()
 GOOGLE = threading.Semaphore(8)   # Google Noticias corta con 429 si le llegan muchas peticiones a la vez (30/11)
@@ -107,6 +111,7 @@ def leer(f):
         if not t or not u or not u.startswith('http'): continue
         if google: t = re.sub(r'\s+[-–|]\s+[^-–|]{2,60}$', '', t)
         if len(t) < 12: continue
+        if BLOQUEO.search(t): continue   # horóscopos y astrología, de cualquier fuente (usuario, 06/12/2026)
         if feed.get('filtro') and not re.search(feed['filtro'], t + ' ' + ' '.join(res)): continue   # organismos con un feed general: solo lo del tema (05/12/2026)
         out.append((t[:240], u, f_, ' . '.join(x for x in res if x)))
         if len(out) >= 12: break
