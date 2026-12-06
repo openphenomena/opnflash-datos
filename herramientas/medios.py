@@ -20,7 +20,7 @@ UA2 = {'User-Agent': UA['User-Agent'], 'Accept': '*/*'}
 POR_MEDIO, HORAS, HORAS_SALA = 3, 72, 168
 # Titulares que no se publican, de ningún medio (usuario, 06/12/2026 4:14 p. m.: «bloquea este tipo de titulares de cualquier fuente»):
 # horóscopos, astrología, tarot y similares, en los idiomas más frecuentes de la lista
-BLOQUEO = re.compile(r'(?i)(\bhor[oó]scop|\bhoroskop|\boroscop|\bhoroszk[oó]p|\bastrolog|\bzod[ií]a[ck]|\bzodiaque|\btarot\b|carta astral|signos? del zod|'
+BLOQUEO = re.compile(r'(?i)(hor[oó]scop|horoskop|\boroscop|horoszk[oó]p|\bastrolog|zodiac signs?\b|signes? du zodiaque|signos? del zod[ií]aco|\btarot\b|carta astral|'
                      r'mercurio retr[oó]grado|mercury retrograde|\bnumerolog|гороскоп|астролог|星座運勢|星座运势|今日の運勢|운세|ราศี|burç yorum|\bburçlar)')
 REG = {'General': 'general', 'Europa': 'europa', 'África': 'africa', 'América': 'america', 'Asia': 'asia', 'Oriente Medio': 'oriente'}
 T0 = time.time()
