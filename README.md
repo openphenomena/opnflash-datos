@@ -13,3 +13,5 @@ Datos públicos que muestra [opnflash.com](https://www.opnflash.com). Se actuali
 Cada dato conserva su fuente y su licencia; la lista completa está en https://www.opnflash.com/fuentes.html.
 
 `herramientas/` contiene los programas que recogen los datos y `referencia/` las listas de fuentes.
+
+Derechos y licencias de terceros: [AVISO-DE-DERECHOS.md](AVISO-DE-DERECHOS.md).
