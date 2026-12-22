@@ -104,8 +104,14 @@ jobs:
           try:
               nuevo = json.load(open(sys.argv[1], encoding='utf-8'))
               remoto = json.loads(__import__('subprocess').check_output(['git', 'show', 'origin/main:datos/traducciones.json']))
-              t = dict(remoto.get('t', {})); t.update(nuevo.get('t', {})); nuevo['t'] = t
-              n = dict(remoto.get('n', {})); n.update(nuevo.get('n', {})); nuevo['n'] = n
+              # Solo se conservan las traducciones de titulares vigentes (los de esta ejecución y los de main);
+              # si no, la caché podada vuelve a engordar con todo lo viejo de main y pasa del límite de 100 MB de GitHub.
+              vivos = set()
+              for fuente in (open(__import__('os').path.join(__import__('os').path.dirname(sys.argv[1]), 'titulares.json'), encoding='utf-8').read(),
+                             __import__('subprocess').check_output(['git', 'show', 'origin/main:datos/titulares.json']).decode('utf-8')):
+                  vivos.update(a['t'] for a in json.loads(fuente).get('titulares', []))
+              t = {k: v for k, v in remoto.get('t', {}).items() if k in vivos}; t.update(nuevo.get('t', {})); nuevo['t'] = t
+              n = {k: v for k, v in remoto.get('n', {}).items() if k in vivos}; n.update(nuevo.get('n', {})); nuevo['n'] = n
               json.dump(nuevo, open('datos/traducciones.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
           except Exception as e:
               print('AVISO: no se pudieron sumar las traducciones:', e)
