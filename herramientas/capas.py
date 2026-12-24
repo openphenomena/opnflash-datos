@@ -169,9 +169,9 @@ def centros_ia():
     limpio = lambda x: re.sub(r'\s*#\w+', '', x or '').strip()
     for r in csv.DictReader(io.StringIO(t)):
         dire = r.get('Address') or ''; m = re.search(r',\s*([A-Z]{2})\s+\d{5}', dire)
-        g = lugar.ubicar(dire)
-        if (not g or g[2] in ('Estados Unidos',)) and m and m.group(1) in EEUU: g = lugar.ubicar(EEUU[m.group(1)]) or g
-        g = g or lugar.ubicar(r.get('Country') or '')
+        g = lugar.ubicar(dire, estricto=False)   # una dirección no es un titular: sin las reglas de titulares de lugar.py
+        if (not g or g[2] in ('Estados Unidos',)) and m and m.group(1) in EEUU: g = lugar.ubicar(EEUU[m.group(1)], estricto=False) or g
+        g = g or lugar.ubicar(r.get('Country') or '', estricto=False)
         if not g: continue
         try: mw = round(float(r.get('Current power (MW)') or 0))
         except Exception: mw = 0

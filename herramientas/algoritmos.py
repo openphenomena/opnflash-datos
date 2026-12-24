@@ -9,6 +9,10 @@ Reglas simples y públicas, sin popularidad, sin clics y sin juicio editorial. S
    anteriores de la captura → datos/tendencias.json.
 4. Traducciones dudosas: «q» lleva «e» (español) o «n» (inglés) si esa traducción parece de mala calidad
    (deja muchas palabras sin traducir, o es mucho más corta o más larga que el original).
+5. Ubicación en el mapa (usuario, 24/12/2026: la noticia va donde ocurre, no en el país del medio; reglas en lugar.py):
+   a) los titulares en otros idiomas que no nombran un lugar reconocible se buscan en su traducción automática, si no es dudosa;
+   b) si la misma noticia la cuentan varios medios (grupo «c»), todos van al lugar que nombra la mayoría (modo «c» en «g»);
+   lo que queda sin lugar claro sigue en el país del medio (modo «m»).
 Uso: python3 herramientas/algoritmos.py .
 """
 import json, os, re, sys, math, time, unicodedata, datetime as dt, collections
@@ -145,6 +149,46 @@ def main():
             if (len(o) >= 4 and iguales > 0.5) or r < 0.45 or r > 2.2: q += k; dud[k] += 1
         if q: a['q'] = q
         else: a.pop('q', None)
+
+    # 5. Ubicación: traducción y misma noticia en varios medios (el primer paso, por el titular original, lo da medios.py)
+    try:
+        import lugar
+        def pais_medio(a):
+            h = M[a['m']].get('h'); return h[3] if h and len(h) > 3 else None
+        ntr = 0
+        for a in T:
+            g = a.get('g')
+            if (g and g[3] != 'm') or M[a['m']]['i'] in ('en', 'es'): continue
+            for k in ('n', 'e'):
+                if not a.get(k) or k in a.get('q', ''): continue
+                i = lugar.buscar(a[k], pais_medio(a))
+                if i is not None: a['g'] = lugar.punto(i, 't', a['t']); ntr += 1
+                break
+        porg = collections.defaultdict(list)
+        for a in T:
+            if a.get('c'): porg[a['c']].append(a)
+        ngr = nmov = 0
+        for Lg in porg.values():
+            votos = collections.Counter(); nombres = collections.defaultdict(collections.Counter); rep = {}
+            for a in Lg:
+                g = a.get('g')
+                if g and g[3] == 't' and len(g) > 4:
+                    votos[g[4]] += 1; nombres[g[4]][g[2]] += 1; rep.setdefault((g[4], g[2]), g)
+            if not votos: continue
+            pais, n = votos.most_common(1)[0]; tot = sum(votos.values())
+            if n < 2 or n * 2 <= tot: continue   # mayoría clara: al menos dos titulares y más de la mitad de los que nombran un lugar
+            nom = max(nombres[pais].items(), key=lambda kv: (kv[1], kv[0]))[0]
+            base = rep[(pais, nom)]; ngr += 1
+            for a in Lg:
+                g = a.get('g')
+                # se respeta al que ya está en ese país y al que nombra otro si la mayoría no llega a dos tercios
+                if g and g[3] == 't' and len(g) > 4 and (g[4] == pais or n * 3 < tot * 2): continue
+                a['g'] = lugar.mismo(base, a['t']); nmov += 1
+        modo = collections.Counter((a.get('g') or [0, 0, 0, '-'])[3] for a in T)
+        print('ubicación: por el lugar del titular', modo['t'], '(%d por su traducción)' % ntr, '· por la misma noticia en otros medios', modo['c'], 'en', ngr, 'grupos',
+              '· por el país del medio', modo['m'], '· sin punto', modo['-'])
+    except Exception as e:
+        print('AVISO ubicación', type(e).__name__, str(e)[:100])
 
     json.dump(d, open(ruta, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('repetidos quitados', quitados, '· grupos de una misma noticia', ng, 'con', sum(1 for a in T if 'c' in a), 'titulares',

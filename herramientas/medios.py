@@ -2,7 +2,8 @@
 """Titulares de medios para opnflash.com.
 
 Lee la lista aprobada por el usuario el 21/11/2026 (referencia/medios/fuentes-medios.json) y guarda
-public/datos/titulares.json. De cada noticia solo se guarda: titular, medio, hora y enlace (y el punto en el país del medio, ver lugar.py).
+public/datos/titulares.json. De cada noticia solo se guarda: titular, medio, hora y enlace (y su punto en el mapa: el lugar que nombra el titular o,
+si no nombra ninguno claro, el país del medio; ver lugar.py).
 Nunca texto, fotos, vídeos ni logos. Uso:  python3 medios.py [carpeta public] [segundos máximos]
 """
 import json, os, sys, re, time, html, datetime as dt, urllib.request, urllib.parse, xml.etree.ElementTree as ET, threading, urllib.error
@@ -159,7 +160,9 @@ def main():
             if k in vistos or u in vistos: continue
             vistos.add(k); vistos.add(u)
             a = {'m': m, 't': t, 'u': u, 'f': d.strftime('%Y-%m-%dT%H:%M:%SZ')}
-            h_ = medios[m].get('h'); g = lugar.por_sede(h_, t) if h_ else lugar.ubicar(t, rs)   # el país del medio (usuario, 22/11); el lugar del titular solo si el medio no tiene sede
+            # Dónde va (usuario, 24/12/2026): en el lugar que nombra el titular, solo si es claro; si no, en el país del medio.
+            # (Del 22/11 al 24/12 iba siempre en el país del medio.) algoritmos.py lo completa con la traducción y con la misma noticia en otros medios.
+            h_ = medios[m].get('h'); g = lugar.ubicar(t, rs, h_[3] if h_ and len(h_) > 3 else None) or (lugar.por_sede(h_, t) if h_ else None)
             if g: a['g'] = g
             tit.append(a); n += 1
             if n >= medios[m].get('_max', POR_MEDIO): break
@@ -171,7 +174,7 @@ def main():
            'medios': medios, 'titulares': tit}
     os.makedirs(os.path.join(PUB, 'datos'), exist_ok=True)
     json.dump(sal, open(os.path.join(PUB, 'datos', 'titulares.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print('ubicados por titular', sum(1 for a in tit if a.get('g', [0, 0, 0, ''])[3] == 't'), 'por resumen', sum(1 for a in tit if a.get('g', [0, 0, 0, ''])[3] == 'r'), 'por sede del medio', sum(1 for a in tit if a.get('g', [0, 0, 0, ''])[3] == 'm'), 'sin lugar', sum(1 for a in tit if 'g' not in a))
+    print('ubicados por el lugar del titular', sum(1 for a in tit if a.get('g', [0, 0, 0, ''])[3] == 't'), 'por el país del medio', sum(1 for a in tit if a.get('g', [0, 0, 0, ''])[3] == 'm'), 'sin lugar', sum(1 for a in tit if 'g' not in a))
     print('feeds', len(feeds), 'medios', len(medios), 'con titulares', sum(1 for m in medios if m['ok']), 'titulares', len(tit), 'seg', round(time.time() - T0))
     print('errores', sorted(err.items(), key=lambda a: -a[1])[:12])
     print('feeds con error', '; '.join('%s (%s)' % x for x in sorted(malos)))
