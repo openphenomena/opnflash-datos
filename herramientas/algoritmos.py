@@ -13,6 +13,11 @@ Reglas simples y públicas, sin popularidad, sin clics y sin juicio editorial. S
    a) los titulares en otros idiomas que no nombran un lugar reconocible se buscan en su traducción automática, si no es dudosa;
    b) si la misma noticia la cuentan varios medios (grupo «c»), todos van al lugar que nombra la mayoría (modo «c» en «g»);
    lo que queda sin lugar claro sigue en el país del medio (modo «m»).
+6. Tema de cada titular (temas.py; usuario, 24/12/2026): «tm» en cada titular y la lista «temas» en titulares.json.
+   Antes lo calculaba el sitio en el navegador, y salía distinto en español y en inglés.
+7. Cuenta real de titulares por periodo de 6 horas y por tema (historia.py → datos/historia.json), para la línea de tiempo:
+   cada titular que pasa por una captura se cuenta una sola vez, en el periodo de su hora de publicación. Si este paso
+   o el 6 fallan, lo demás sigue: el sitio vuelve a sus reglas de respaldo y a contar lo que haya en la captura.
 Uso: python3 herramientas/algoritmos.py .
 """
 import json, os, re, sys, math, time, unicodedata, datetime as dt, collections
@@ -39,6 +44,10 @@ def fecha(a):
     try: return dt.datetime.strptime(a['f'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=dt.timezone.utc).timestamp()
     except Exception: return 0
 
+def clave(m, a):
+    """El mismo titular del mismo medio (o de sus ediciones con el mismo dominio): regla 1 y cuenta de historia.py."""
+    return ((m.get('s') or m['n']).lower(), ' '.join(palabras(a['t'])) or nz(a['t']))
+
 def main():
     ruta = os.path.join(D, 'titulares.json')
     d = json.load(open(ruta, encoding='utf-8')); M = d['medios']; T = d['titulares']
@@ -55,9 +64,9 @@ def main():
     # 1. Repetidos dentro del mismo medio o dominio
     vistos = set(); out = []; quitados = 0
     for a in sorted(T, key=fecha):
-        m = M[a['m']]; clave = ((m.get('s') or m['n']).lower(), ' '.join(palabras(a['t'])) or nz(a['t']))
-        if clave in vistos: quitados += 1; continue
-        vistos.add(clave); out.append(a)
+        k = clave(M[a['m']], a)
+        if k in vistos: quitados += 1; continue
+        vistos.add(k); out.append(a)
     orden = {id(a): i for i, a in enumerate(T)}
     T = sorted(out, key=lambda a: orden[id(a)]); d['titulares'] = T
 
@@ -189,6 +198,22 @@ def main():
               '· por el país del medio', modo['m'], '· sin punto', modo['-'])
     except Exception as e:
         print('AVISO ubicación', type(e).__name__, str(e)[:100])
+
+    # 6 y 7. Tema de cada titular y cuenta real por periodo (para la línea de tiempo del sitio)
+    try:
+        import temas, historia
+        nt = collections.Counter()
+        for a in T:
+            m = M[a['m']]; q = a.get('q', '')
+            k = temas.tema(a['t'], m.get('i'), None if 'n' in q else a.get('n'), None if 'e' in q else a.get('e'), bool(m.get('cf')))
+            if k: a['tm'] = k
+            else: a.pop('tm', None)
+            nt[k] += 1
+        d['temas'] = temas.TEMAS
+        print('temas:', ', '.join('%s %d' % (temas.TEMAS[k - 1] if k else 'sin tema claro', n) for k, n in sorted(nt.items(), key=lambda kv: -kv[1])))
+        historia.actualizar(D, d['generado'], [(a['u'], '\n'.join(clave(M[a['m']], a)), fecha(a), a.get('tm', 0)) for a in T], temas.TEMAS)
+    except Exception as e:
+        print('AVISO temas e historia', type(e).__name__, str(e)[:100])
 
     json.dump(d, open(ruta, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('repetidos quitados', quitados, '· grupos de una misma noticia', ng, 'con', sum(1 for a in T if 'c' in a), 'titulares',
